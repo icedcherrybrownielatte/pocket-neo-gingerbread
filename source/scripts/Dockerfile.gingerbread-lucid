@@ -1,0 +1,10 @@
+FROM lucid-base:latest
+RUN sed -i 's#http://[a-z.]*ubuntu.com/ubuntu#http://old-releases.ubuntu.com/ubuntu#g' /etc/apt/sources.list && \
+    echo "deb http://old-releases.ubuntu.com/ubuntu lucid main universe multiverse" > /etc/apt/sources.list && \
+    echo "deb http://old-releases.ubuntu.com/ubuntu lucid-updates main universe multiverse" >> /etc/apt/sources.list && \
+    echo "deb http://old-releases.ubuntu.com/ubuntu lucid-security main universe multiverse" >> /etc/apt/sources.list && \
+    apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --force-yes \
+    git-core gnupg flex bison gperf build-essential zip unzip curl zlib1g-dev libc6-dev \
+    lib32ncurses5-dev ia32-libs x11proto-core-dev libx11-dev lib32readline5-dev lib32z-dev \
+    libgl1-mesa-dev g++-multilib tofrodos python-markdown libxml2-utils xsltproc \
+    openjdk-6-jdk python bc lzop libncurses5-dev cpio && apt-get clean

@@ -1,0 +1,2 @@
+## Vold 2.0 fstab for Galaxy Pocket Neo: external microSD
+dev_mount sdcard /mnt/sdcard auto /devices/platform/sdhci.0/mmc_host/mmc2

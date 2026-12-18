@@ -1,0 +1,16 @@
+diff --git a/tools/layoutlib/Android.mk b/tools/layoutlib/Android.mk.disabled
+similarity index 100%
+rename from tools/layoutlib/Android.mk
+rename to tools/layoutlib/Android.mk.disabled
+diff --git a/tools/layoutlib/bridge/Android.mk b/tools/layoutlib/bridge/Android.mk.disabled
+similarity index 100%
+rename from tools/layoutlib/bridge/Android.mk
+rename to tools/layoutlib/bridge/Android.mk.disabled
+diff --git a/tools/layoutlib/bridge/tests/Android.mk b/tools/layoutlib/bridge/tests/Android.mk.disabled
+similarity index 100%
+rename from tools/layoutlib/bridge/tests/Android.mk
+rename to tools/layoutlib/bridge/tests/Android.mk.disabled
+diff --git a/tools/layoutlib/create/Android.mk b/tools/layoutlib/create/Android.mk.disabled
+similarity index 100%
+rename from tools/layoutlib/create/Android.mk
+rename to tools/layoutlib/create/Android.mk.disabled

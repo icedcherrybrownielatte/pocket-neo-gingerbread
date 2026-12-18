@@ -1,0 +1,15 @@
+diff --git a/modules/gralloc/framebuffer.cpp b/modules/gralloc/framebuffer.cpp
+index fe57a8a..0bb10a2 100644
+--- a/modules/gralloc/framebuffer.cpp
++++ b/modules/gralloc/framebuffer.cpp
+@@ -357,6 +357,10 @@ int fb_device_open(hw_module_t const* module, const char* name,
+             int format = (m->info.bits_per_pixel == 32)
+                          ? HAL_PIXEL_FORMAT_RGBX_8888
+                          : HAL_PIXEL_FORMAT_RGB_565;
++            /* 32bpp panels laid out B,G,R,X in memory (red at bit 16),
++               such as the Broadcom Rhea framebuffer, are BGRA_8888 */
++            if (m->info.bits_per_pixel == 32 && m->info.red.offset == 16)
++                format = HAL_PIXEL_FORMAT_BGRA_8888;
+ #ifdef NO_32BPP
+             format = HAL_PIXEL_FORMAT_RGB_565;
+ #endif
